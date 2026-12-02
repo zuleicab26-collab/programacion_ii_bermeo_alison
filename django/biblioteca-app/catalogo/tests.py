@@ -90,6 +90,13 @@ class FlujoBibliotecaTests(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn('fecha_publicacion', form.errors)
 
+    def test_formulario_libro_muestra_autores_en_lista(self):
+        self.client.force_login(self.admin)
+        response = self.client.get(reverse('create_libro'))
+
+        self.assertContains(response, '<select name="autor"')
+        self.assertContains(response, '<option value="%d">García Márquez</option>' % self.autor.pk)
+
     def test_formulario_libro_muestra_errores_como_en_ejemplo(self):
         self.client.force_login(self.admin)
         response = self.client.post(

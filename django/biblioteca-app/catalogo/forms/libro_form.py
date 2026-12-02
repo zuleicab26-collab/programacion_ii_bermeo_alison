@@ -9,7 +9,7 @@ class LibroForm(forms.ModelForm):
         fields = ['titulo', 'autor', 'fecha_publicacion', 'categoria', 'isbn']
         widgets = {
             'titulo': forms.TextInput(attrs={'class': 'form-control'}),
-            'autor': forms.TextInput(attrs={'class': 'form-control'}),
+            'autor': forms.Select(attrs={'class': 'form-control'}),
             'fecha_publicacion': forms.DateInput(
                 attrs={'class': 'form-control', 'type': 'date'}
             ),
