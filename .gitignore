@@ -177,3 +177,12 @@ Logs y Archivos Temporales
 /logs/
 /tmp/
 /temp/
+
+# Artefactos locales de los subproyectos
+**/__pycache__/
+**/*.py[cod]
+**/venv/
+**/.venv/
+**/env/
+**/db.sqlite3
+**/db.sqlite3-journal
