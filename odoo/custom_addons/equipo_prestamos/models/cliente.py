@@ -3,7 +3,7 @@ from odoo import fields, models
 
 class Cliente(models.Model):
     _name = 'equipo.prestamos.cliente'
-    _description = 'Cliente de venta de motocicletas'
+    _description = 'Cliente de préstamos'
     _order = 'name'
 
     name = fields.Char(string='Nombre', required=True)

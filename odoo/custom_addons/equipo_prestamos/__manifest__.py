@@ -1,7 +1,7 @@
 {
-    'name': "equipos_prestamos",
+    'name': "Motos",
 
-    'summary': "Short (1 phrase/line) summary of the module's purpose",
+    'summary': "Gestión de equipos y préstamos",
 
     'description': """
 Long description of module's purpose
@@ -9,26 +9,30 @@ Long description of module's purpose
 
     'author': "My Company",
     'website': "https://www.yourcompany.com",
+    'license': 'LGPL-3',
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/15.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Uncategorized',
     'version': '0.1',
-    'license': 'LGPL-3',
 
     # any module necessary for this one to work correctly
     'depends': ['base'],
+    'application': True,
 
     # always loaded
-'data': [
-    'security/equipo_prestamos_groups.xml',
-    'security/ir.model.access.csv',
-    'views/equipo_views.xml',          # ← añade esta línea
-],
+    'data': [
+        'security/ir.model.access.csv',
+        'views/templates.xml',
+        'views/equipo_views.xml',
+        'views/marca_views.xml',
+        'views/prestamo_views.xml',
+        'views/etiqueta_views.xml',
+        'views/views.xml',
+    ],
     # only loaded in demonstration mode
     'demo': [
         'demo/demo.xml',
     ],
 }
-

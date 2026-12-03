@@ -131,7 +131,7 @@ IDEs y Editores de Código
 
 VS Code
 
-/.vscode/
+/.vscode/*
 !/.vscode/tasks.json
 !/.vscode/launch.json
 !/.vscode/extensions.json

@@ -36,90 +36,80 @@
       <field name="name">Clientes</field>
       <field name="res_model">equipo.prestamos.cliente</field>
       <field name="view_mode">list,form</field>
+      <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+          Crea tu primer cliente.
+        </p>
+      </field>
     </record>
 
-    <record id="view_equipo_prestamos_equipo_list" model="ir.ui.view">
-      <field name="name">equipo.prestamos.equipo.list</field>
-      <field name="model">equipo.prestamos.equipo</field>
+    <record id="view_equipo_prestamos_moto_list" model="ir.ui.view">
+      <field name="name">equipo.prestamos.moto.list</field>
+      <field name="model">equipo.prestamos.moto</field>
       <field name="arch" type="xml">
-        <list>
-          <field name="name"/>
-          <field name="codigo"/>
-          <field name="categoria"/>
-          <field name="estado"/>
+        <list string="Motos">
+          <field name="marca"/>
+          <field name="modelo"/>
+          <field name="cilindrada"/>
+          <field name="precio"/>
         </list>
       </field>
     </record>
 
-    <record id="view_equipo_prestamos_equipo_form" model="ir.ui.view">
-      <field name="name">equipo.prestamos.equipo.form</field>
-      <field name="model">equipo.prestamos.equipo</field>
+    <record id="view_equipo_prestamos_moto_form" model="ir.ui.view">
+      <field name="name">equipo.prestamos.moto.form</field>
+      <field name="model">equipo.prestamos.moto</field>
       <field name="arch" type="xml">
-        <form>
+        <form string="Moto">
           <sheet>
             <group>
-              <field name="name"/>
-              <field name="codigo"/>
-              <field name="categoria"/>
-              <field name="estado"/>
+              <field name="marca"/>
+              <field name="modelo"/>
+              <field name="cilindrada"/>
+              <field name="precio"/>
             </group>
           </sheet>
         </form>
       </field>
     </record>
 
-    <record id="action_equipo_prestamos_equipo" model="ir.actions.act_window">
-      <field name="name">Equipos</field>
-      <field name="res_model">equipo.prestamos.equipo</field>
+    <record id="action_equipo_prestamos_moto" model="ir.actions.act_window">
+      <field name="name">Motos</field>
+      <field name="res_model">equipo.prestamos.moto</field>
       <field name="view_mode">list,form</field>
-    </record>
-
-    <record id="view_equipo_marcas_list" model="ir.ui.view">
-      <field name="name">equipo.marcas.list</field>
-      <field name="model">equipo.marcas</field>
-      <field name="arch" type="xml">
-        <list>
-          <field name="name"/>
-          <field name="codigo"/>
-          <field name="descripcion"/>
-        </list>
+      <field name="help" type="html">
+        <p class="o_view_nocontent_smiling_face">
+          Crea tu primera motocicleta.
+        </p>
       </field>
     </record>
 
-    <record id="view_equipo_marcas_form" model="ir.ui.view">
-      <field name="name">equipo.marcas.form</field>
-      <field name="model">equipo.marcas</field>
-      <field name="arch" type="xml">
-        <form>
-          <sheet>
-            <group>
-              <field name="name"/>
-              <field name="codigo"/>
-              <field name="descripcion"/>
-            </group>
-          </sheet>
-        </form>
-      </field>
-    </record>
-
-    <record id="action_equipo_marcas" model="ir.actions.act_window">
-      <field name="name">Marcas</field>
-      <field name="res_model">equipo.marcas</field>
-      <field name="view_mode">list,form</field>
-    </record>
-
-    <menuitem id="menu_equipo_prestamos_root" name="Venta de Motos"/>
-    <menuitem id="menu_equipo_prestamos_clientes" name="Clientes"
-              parent="menu_equipo_prestamos_root"
-              action="action_equipo_prestamos_cliente"
-              sequence="1"/>
-    <menuitem id="menu_equipo_prestamos_equipos" name="Equipos"
+    <menuitem id="menu_equipo_prestamos_root"
+              name="Préstamos de Equipos"
+              sequence="10"/>
+    <menuitem id="menu_motos_root"
+              name="Motos"
+              action="action_equipo_prestamos_moto"
+              sequence="5"/>
+    <menuitem id="menu_equipo_prestamos_equipos"
+              name="Equipos"
               parent="menu_equipo_prestamos_root"
               action="action_equipo_prestamos_equipo"
               sequence="10"/>
-    <menuitem id="menu_equipo_marcas" name="Marcas"
+    <menuitem id="menu_equipo_prestamos_marcas"
+              name="Marcas"
               parent="menu_equipo_prestamos_root"
-              action="action_equipo_marcas"
+              action="action_equipo_prestamos_marca"
               sequence="20"/>
+    <menuitem id="menu_equipo_prestamos_prestamos"
+              name="Préstamos"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_prestamo"
+              sequence="40"/>
+    <menuitem id="menu_equipo_prestamos_etiquetas"
+              name="Etiquetas"
+              parent="menu_equipo_prestamos_root"
+              action="action_equipo_prestamos_etiqueta"
+              sequence="30"/>
   </data>
 </odoo>

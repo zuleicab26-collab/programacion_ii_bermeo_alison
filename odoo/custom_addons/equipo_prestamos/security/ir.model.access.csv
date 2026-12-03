@@ -2,3 +2,6 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_equipo_prestamos_cliente,Cliente,model_equipo_prestamos_cliente,base.group_user,1,1,1,1
 access_equipo_prestamos_equipo,Equipo,model_equipo_prestamos_equipo,base.group_user,1,1,1,1
 access_equipo_marcas,Marca,model_equipo_marcas,base.group_user,1,1,1,1
+access_equipo_prestamos_moto,Moto,model_equipo_prestamos_moto,base.group_user,1,1,1,1
+access_equipo_prestamos_prestamo,Préstamo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
+access_equipo_prestamos_etiqueta,Etiqueta,model_equipo_prestamos_etiqueta,base.group_user,1,1,1,1
