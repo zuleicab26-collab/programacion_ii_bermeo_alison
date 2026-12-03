@@ -19,3 +19,13 @@ class Equipo(models.Model):
         ('prestado', 'Prestado'),
         ('mantenimiento', 'En mantenimiento'),
     ], string='Estado', default='disponible')
+
+
+    # models/equipo.py — agregar dentro de la clase Equipo existente
+    prestamo_ids = fields.One2many(
+      comodel_name='equipo.prestamos.prestamo',
+      inverse_name='equipo_id',
+      string='Historial de préstamos',
+)  
+
+    

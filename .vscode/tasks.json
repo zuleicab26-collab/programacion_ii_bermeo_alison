@@ -1,0 +1,18 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Actualizar módulo equipo_prestamos (Odoo)",
+            "type": "shell",
+            "command": "/home/alumnos/odoo19-dev/start_odoo.sh",
+            "args": [
+                "-u",
+                "equipo_prestamos",
+                "-d",
+                "odoo19_dev",
+                "--stop-after-init"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
