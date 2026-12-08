@@ -5,3 +5,4 @@ access_equipo_marcas,Marca,model_equipo_marcas,base.group_user,1,1,1,1
 access_equipo_prestamos_moto,Moto,model_equipo_prestamos_moto,base.group_user,1,1,1,1
 access_equipo_prestamos_prestamo,Préstamo,model_equipo_prestamos_prestamo,base.group_user,1,1,1,1
 access_equipo_prestamos_etiqueta,Etiqueta,model_equipo_prestamos_etiqueta,base.group_user,1,1,1,1
+access_equipo_prestamos_repuesto,Repuestos y consumibles,model_equipo_prestamos_repuesto,base.group_user,1,1,1,1

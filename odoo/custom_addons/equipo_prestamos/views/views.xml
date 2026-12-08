@@ -87,10 +87,23 @@
     <menuitem id="menu_equipo_prestamos_root"
               name="Préstamos de Equipos"
               sequence="10"/>
+    <record id="menu_equipo_prestamos_root" model="ir.ui.menu">
+      <field name="action" eval="False"/>
+    </record>
     <menuitem id="menu_motos_root"
               name="Motos"
               action="action_equipo_prestamos_moto"
               sequence="5"/>
+    <menuitem id="menu_equipo_prestamos_talleres"
+              name="Clientes"
+              parent="menu_motos_root"
+              action="action_equipo_prestamos_cliente"
+              sequence="20"/>
+    <menuitem id="menu_equipo_prestamos_servicios"
+              name="Repuestos y consumibles"
+              parent="menu_motos_root"
+              action="action_equipo_prestamos_repuesto"
+              sequence="30"/>
     <menuitem id="menu_equipo_prestamos_equipos"
               name="Equipos"
               parent="menu_equipo_prestamos_root"
