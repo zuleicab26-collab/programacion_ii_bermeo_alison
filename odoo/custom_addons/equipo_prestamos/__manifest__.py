@@ -29,6 +29,7 @@ Long description of module's purpose
         'views/marca_views.xml',
         'views/prestamo_views.xml',
         'views/etiqueta_views.xml',
+        'views/repuesto_views.xml',
         'views/views.xml',
     ],
     # only loaded in demonstration mode

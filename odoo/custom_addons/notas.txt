@@ -1,5 +1,7 @@
+Para iniciar Odoo:
+
+/home/alumnos/odoo19-dev/start_odoo.sh --dev=
+
 Para actualizar el módulo:
 
-/home/alumnos/odoo19-dev/start_odoo.sh -u equipo_prestamos -d odoo19_dev --stop-after-init
-
-python odoo/odoo-bin --config=odoo-dev.conf -u equipoprestamos -d --stop-after-init
+/home/alumnos/odoo19-dev/start_odoo.sh -u equipo_prestamos -d odoo19_dev --stop-after-init --dev=
