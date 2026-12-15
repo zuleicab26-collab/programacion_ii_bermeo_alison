@@ -179,7 +179,145 @@ for equipo in equipos:
     print('Nombre equipo:', equipo.name)
 
 
-#_____________________________________________________________________#
+#--------------------------CLASE F--------------------------------------#
+#clase 12-09-2026
+# Contexto usuario
+env.user.name
+
+# Consulta de grupos de Usuarios
+env.ref("base.group_user")
+
+# Consulta de contexto
+env.context
+{"lang": "en_US", "tz": "Europe/Brussels", "uid": 1}
+
+# sudo - privilegios elevados
+env['equipo.prestamos.prestamo'].sudo().search_count([])
+
+#Consultas
+Equipo.search([('estado', '=', 'disponible')])
+Equipo.search([('estado', '=', 'disponible'),('name', '=','nueva laptop')])
+
+
+for equipo in env['equipo.prestamos.equipo'].search([]):
+    print("Equipo nombre", equipo.name)
+    print("Equipo codigo", equipo.codigo)
+
+Equipo nombre HP
+Equipo codigo 1234
+Equipo nombre SILLA GAMER ROSA
+Equipo codigo 12334
+Equipo nombre MONITOR 24
+Equipo codigo 3435
+Equipo nombre IMPRESORA LASER
+Equipo codigo INV01
+Equipo nombre IMPRESORA INYECCION DE TINTA
+Equipo codigo INV02
+
+>>> Equipo.search([('estado', "in",['disponible', 'mantenimiento'])])
+equipo.prestamos.equipo(2, 3, 4, 5, 6)
+>>> equipos=Equipo.search([('estado', "in",['disponible', 'mantenimiento'])])
+>>> equipos
+equipo.prestamos.equipo(2, 3, 4, 5, 6)
+>>> equipos=Equipo.search_count([('estado', "in",['disponible', 'mantenimiento'])])
+>>> equipos
+5
+
+>>> equipos=Equipo.search_count([('estado', "not in",['disponible', 'mantenimiento'])])
+>>> equipos
+0
+
+
+>>> equipos=Equipo.search_count([('name', 'like', 'moni')])
+>>> equipos
+0
+>>> equipos=Equipo.search_count([('name', 'like', 'MONI')])
+>>> equipos
+1
+>>> equipos=Equipo.search_count([('name', 'ilike', 'moni')])
+>>> equipos
+1
+>>> 
+
+>>> equipos=Equipo.search_count([('name', 'not ilike', 'moni')])
+>>> equipos
+4
+>>> equipos=Equipo.search_count([('name', 'not like', 'moni')])
+>>> equipos
+5
+>>> 
+
+
+>>> equipos=Equipo.search_count([('id', '>=', 3)])
+>>> equipos
+4
+>>> equipos=Equipo.search_count([('id', '<=', 3)])
+>>> equipos
+2
+>>> 
+
+
+>>> equipos=Equipo.search_count([('id', '<', 3)])
+>>> equipos
+1
+>>> equipos=Equipo.search_count([('id', '>', 3)])
+>>> equipos
+3
+>>> 
+
+>>> equipos=Equipo.search_count([('|', '>', 3)])
+
+
+
+env['equipo.prestamos.equipo'].search(['|', ('estado', '=', 'disponible'), ('categoria', '=', 'Impresora')])
+equipo.prestamos.equipo(2, 3, 4, 5, 6)
+>>> env['equipo.prestamos.equipo'].search(['|', ('estado', '=', 'disponible'), ('categoria', '=', 'proyector')])
+equipo.prestamos.equipo(2, 3, 4, 5, 6)
+>>> 
+
+>>> equipos=Equipo.search([('estado','=','disponible'),'|',('estado','=','disponible'),('categoria','=','proyector')])
+>>> equipos
+equipo.prestamos.equipo(2, 3, 4, 5, 6)
+>>> 
+
+def dominio_equipos(categoria=None, solo_disponibles=False):
+    filtro = []
+    if categoria:
+        filtro.append(('categoria', '=', categoria))
+    if solo_disponibles:
+        filtro.append(('estado', '=', 'disponible'))
+    return env['equipo.prestamos.equipo'].search(filtro)
+
+
+
+Etiqueta.create([{'name':'Equipo de oficina', 'codigo': 'eq011', 'descripcion': 'descripcion equipos de oficina'}, {'name': 'Mesas de oficina', 'codigo': 'mesas', 'descripcion': 'mesas para la UTE'}])
+
+
+env.cr.commit() #para guardar los cambios en la base de datos
+
+Mascota.search([('codigo','=', 'm-005')]).write({'estado':'no_atendido'})
+
+Etiqueta.create([{
+        'name':'Monitor HP',
+        'codigo': 'mon021',
+        'descripcion': 'monitor',
+        'prestamos_ids': [
+            Command.create({'solicitante_id': 3, 'fecha_prestamo': '2024-06-01'}),
+            Command.create({'solicitante_id': 4, 'fecha_prestamo': '2024-06-05'})
+        ]
+    }
+    ])
+
+
+etiqueta_para_eliminar=Etiqueta.browse(6)
+etiqueta_para_eliminar.unlink() #eliminar registro de la base de datos
+Equipo.search_read([('estado', '=', 'disponible')], ['name', 'codigo', 'categoria']) #para buscar y leer registros de la base de datos, devuelve una lista de diccionarios con los campos especificados
+
+
+
+env['equipo.prestamos.prestamo']._read_group(domain=[],groupby=['estado'],aggregates=['id:count'])
+
+#------------------------------------MI PROYECTO-----------------------------------#
 # Consultas del modelo de motocicletas
 Moto = env['equipo.prestamos.moto']
 
@@ -236,27 +374,6 @@ def dominio_motos(marca=None, cilindrada=None):
         dominio.append(('cilindrada', '=', cilindrada))
     return Moto.search(dominio)
 
-# Ejemplos de cambios en la base de datos; ejecútalos manualmente si los necesitas.
-# Moto.create([
-#     {'marca': 'Honda', 'modelo': 'CB 125F', 'cilindrada': '125cc', 'precio': '2500'},
-#     {'marca': 'Suzuki', 'modelo': 'GN 125', 'cilindrada': '125cc', 'precio': '2200'},
-# ])
-#
-# moto = Moto.search([
-#     ('marca', '=', 'Honda'),
-#     ('modelo', '=', 'CB 125F'),
-# ], limit=1)
-# if moto:
-#     moto.write({'precio': '2600'})
-#
-# moto = Moto.search([
-#     ('marca', '=', 'Suzuki'),
-#     ('modelo', '=', 'GN 125'),
-# ], limit=1)
-# if moto:
-#     moto.unlink()
-#
-# env.cr.commit()
 
 # Buscar y leer campos seleccionados
 Moto.search_read(
@@ -271,5 +388,98 @@ Moto._read_group(
     aggregates=['id:count'],
 )
 
-# El modelo moto no tiene estado, categoría ni relaciones con etiquetas
-# o préstamos; esos filtros y Command.create no aplican a este modelo.
+#---------------------------------------------------------------------------------------------------#
+
+
+[(res.partner(47,), datetime.date(2026, 12, 1), 1)]
+>>> resultado = env['equipo.prestamos.prestamo']._read_group(    domain=[('estado', '!=', 'devuelto')],    groupby=['solicitante_id', 'fecha_prestamo:month'],    aggregates=['id:count'])
+>>> resultado
+[(res.partner(47,), datetime.date(2026, 12, 1), 1)]
+>>> 
+
+
+>>> contador = env['equipo.prestamos.prestamo']._read_group(
+...     domain=[('estado', '!=', 'devuelto')],
+...     groupby=['solicitante_id', 'fecha_prestamo:month'],
+...     aggregates=['id:count'],
+... )
+>>> contador
+[(res.partner(47,), datetime.date(2026, 12, 1), 1)]
+
+
+
+
+
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:sum'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:avg'])
+Prestamo._read_group(domain=[],groupby=[],aggregates=['dias_atraso:min','dias_atraso:min'])
+
+
+
+Prestamo = env['equipo.prestamos.prestamo']
+Prestamo._read_group(domain=[], groupby=[], aggregates=['id:count'])
+
+
+#-------------------------------------------------------------------------------------------------#
+
+>>> Prestamo._read_group(
+...     domain=[('estado', '!=', 'devuelto')],
+...     groupby=['solicitante_id', 'fecha_prestamo:month'],
+...     aggregates=['id:count'],
+... )
+[(res.partner(1,), datetime.date(2026, 12, 1), 1), (res.partner(2,), datetime.date(2026, 12, 1), 1), (res.partner(6,), datetime.date(2026, 12, 1), 1)]
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:sum'],
+... )
+[(0,)]
+>>> 
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:avg'],
+... )
+[(0.0,)]
+>>> 
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:min'],
+... )
+[(0,)]
+>>> 
+>>> Prestamo._read_group(
+...     domain=[],
+...     groupby=[],
+...     aggregates=['dias_atraso:max'],
+... )
+[(0,)]
+>>>
+
+
+#_-------------------------------------------------------------------------------------------_#
+
+>>> exec(open('/home/alumnos/Documents/programacion_ii_bermeo_alison/odoo/custom_addons/equipo_prestamos/scripts/1_contar_equipos.py').read())
+Equipos: 4
+Préstamos: 1
+Préstamos activos: 1
+
+
+>>> exec(open('/home/alumnos/Documents/programacion_ii_bermeo_alison/odoo/custom_addons/equipo_prestamos/scripts/2_lista_equipos.py').read())
+4 equipos registrados: 
+
+Disponible: (0)
+Prestado: (4)
+EQ-003       LAPTOP ALI
+____===___
+EQ-001       IMPRESORA INYECCIÒN DE TINTA
+____===___
+EQ-002       MONITOR LG 32 PULGADAS
+____===___
+SA-001       SILLA GAMER
+____===___
+En mantenimiento: (0)
+
+
+

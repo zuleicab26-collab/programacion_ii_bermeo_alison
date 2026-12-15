@@ -1,7 +1,10 @@
-Para iniciar Odoo:
-
+#Para iniciar Odoo:
 /home/alumnos/odoo19-dev/start_odoo.sh --dev=
 
-Para actualizar el módulo:
-
+#Para actualizar el módulo:
 /home/alumnos/odoo19-dev/start_odoo.sh -u equipo_prestamos -d odoo19_dev --stop-after-init --dev=
+
+#shell
+exec(open('/home/alumnos/Documents/programacion_ii_bermeo_alison/odoo/custom_addons/equipo_prestamos/scripts/1_contar_equipos.py').read())
+
+
